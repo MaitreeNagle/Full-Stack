@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dynamic Element Creation</title>
+</head>
+
+<body>
+    <div id="container"></div>
+
+    <script>
+        // Create different HTML elements
+        const heading = document.createElement("h2");
+        const paragraph = document.createElement("p");
+        const button = document.createElement("button");
+
+        // Display their tag names
+        console.log("Heading Tag:", heading.tagName);
+        console.log("Paragraph Tag:", paragraph.tagName);
+        console.log("Button Tag:", button.tagName);
+
+        // Create two separate paragraph elements
+        const firstParagraph = document.createElement("p");
+        const secondParagraph = document.createElement("p");
+
+        console.log(
+            "Are Both Paragraphs the Same Element?",
+            firstParagraph === secondParagraph
+        );
+
+        // Create and return a heading using a function
+        function createCourseHeading() {
+            const courseHeading = document.createElement("h3");
+            return courseHeading;
+        }
+
+        const courseHeading = createCourseHeading();
+
+        console.log("Course Heading Tag:", courseHeading.tagName);
+
+        // Check the container's child count
+        const container = document.getElementById("container");
+
+        console.log("Container Child Count:", container.children.length);
+    </script>
+</body>
+
+</html>
