@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Message Class Manager</title>
+
+    <style>
+        .highlight {
+            background-color: lightyellow;
+            color: darkgreen;
+            padding: 10px;
+        }
+
+        .normal {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <p id="studentMessage">
+        Welcome to the RICR JavaScript Course!
+    </p>
+
+    <button id="toggleButton">Toggle Highlight</button>
+    <button id="normalButton">Remove Highlight</button>
+
+    <script>
+        const message = document.getElementById("studentMessage");
+        const toggleButton = document.getElementById("toggleButton");
+        const normalButton = document.getElementById("normalButton");
+
+        // Add the highlight class
+        message.classList.add("highlight");
+
+        // Check whether the highlight class exists
+        console.log(
+            "Has Highlight Class:",
+            message.classList.contains("highlight")
+        );
+
+        // Toggle highlighting when the first button is clicked
+        toggleButton.addEventListener("click", function () {
+            message.classList.toggle("highlight");
+
+            console.log(
+                "Has Highlight Class:",
+                message.classList.contains("highlight")
+            );
+        });
+
+        // Remove highlighting and apply the normal class
+        normalButton.addEventListener("click", function () {
+            message.classList.remove("highlight");
+            message.classList.add("normal");
+
+            console.log(
+                "Has Highlight Class:",
+                message.classList.contains("highlight")
+            );
+
+            console.log(
+                "Has Normal Class:",
+                message.classList.contains("normal")
+            );
+        });
+    </script>
+</body>
+</html>
