@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Course Container</title>
+</head>
+<body>
+    <div id="courseContainer"></div>
+    <div id="messageContainer"></div>
+
+    <script>
+        const courseContainer = document.getElementById("courseContainer");
+        const messageContainer = document.getElementById("messageContainer");
+
+        // Create course elements
+        const heading = document.createElement("h2");
+        heading.textContent = "JavaScript Fundamentals";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "Learn DOM manipulation step by step.";
+
+        // Insert multiple elements using append()
+        const appendResult = courseContainer.append(heading, paragraph);
+
+        console.log("append() Return Value:", appendResult);
+
+        // Add plain text using append()
+        messageContainer.append("Welcome to RICR!");
+
+        // Create and insert a button using appendChild()
+        const button = document.createElement("button");
+        button.textContent = "Start Learning";
+
+        const insertedButton = messageContainer.appendChild(button);
+
+        console.log(
+            "appendChild() Returned the Same Button:",
+            insertedButton === button
+        );
+    </script>
+</body>
+</html>
+
