@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const marksPromise = new Promise(function(resolve, reject) {
+            resolve(85);
+            reject("marks are unavailable");
+
+        });
+
+        marksPromise.then(function(marks) {
+            console.log("successfully retrieved marks:" +
+                marks);
+
+        });
+        const marksPromises = new Promise(function(resolve, reject) {
+
+            reject("marks are unavailable");
+
+        });
+        marksPromises.catch(function(error) {
+            console.log("Error:" + error);
+        });
+
+        const coursePromise = new Promise(function(resolve, reject) {
+            resolve("Course information loaded");
+            reject("Course information unavailable");
+        });
+        coursePromise.then(function(message) {
+            console.log(" successful course information");
+
+        });
+        coursePromise.then((message) => {
+            console.log("Please try again");
+        });
+
+        const coursePromises = new Promise(function(resolve, reject) {
+
+            reject("Course information unavailable");
+        });
+        coursePromises.catch(function(error) {
+            console.log(" successful course information");
+
+        });
+
+        coursePromises.catch((error) => {
+            console.log("Please try again:", error);
+        });
+    </script>
+
+</body>
+
+</html>
