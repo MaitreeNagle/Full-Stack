@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar px-5  bg-primary">
+            Jock App
+
+        </nav>
+    </header>
+    <main>
+        <div class="container  px-5  mt-3 rounded shadow  border p-3 text-center">
+            <p id="setup">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deserunt soluta ullam voluptatibus, a perspiciatis corrupti? Similique minima, itaque temporibus animi eveniet cum excepturi veritatis saepe sint soluta commodi, quidem atque!</p>
+            <p id="delivery">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab, sequi. Mollitia fugit aliquid quo voluptates sit quas .</p>
+            <hr/>
+
+            <button class="btn btn-primary" onclick="getNewJoke()">Refresh</button>
+        </div>
+
+    </main>
+    <script>
+        async function getNewJoke() {
+            try {
+
+                const response = await fetch("https://official-joke-api.appspot.com/random_joke");
+                const data = await response.json();
+
+                document.getElementById("setup").innerHTML = data.setup;
+                document.getElementById("delivery").innerHTML = data.punchline;
+            } catch (e) {
+                console.log(e.message);
+
+            } finally {
+                console.log("joke");
+            }
+
+
+
+        }
+        getNewJoke();
+    </script>
+
+    <script src=" https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js " integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI " crossorigin="anonymous "></script>
+</body>
+
+</html>

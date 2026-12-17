@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Status Simulator</title>
+</head>
+
+<body>
+
+    <script>
+        // 1. Pending Promise
+        // Neither resolve() nor reject() is called.
+        // Therefore, the Promise remains pending.
+
+        let pendingPromise = new Promise(function(resolve, reject) {
+
+            console.log("Student result is still processing");
+
+        });
+
+
+        // 2. Fulfilled Promise
+        // resolve() indicates successful result preparation.
+
+        let fulfilledPromise = new Promise(function(resolve, reject) {
+
+            resolve("Student result prepared successfully");
+
+        });
+
+
+        // 3. Rejected Promise
+        // reject() indicates that the result could not be loaded.
+
+        let rejectedPromise = new Promise(function(resolve, reject) {
+
+            reject("Student result could not be loaded");
+
+        });
+
+
+        // Display all Promise objects
+
+        console.log("Pending Promise:");
+        console.log(pendingPromise);
+
+        console.log("Fulfilled Promise:");
+        console.log(fulfilledPromise);
+
+        console.log("Rejected Promise:");
+        console.log(rejectedPromise);
+    </script>
+
+</body>
+
+</html>

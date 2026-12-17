@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callbacks & Callback Hell</title>
+</head>
+
+<body>
+    <script>
+        function calculateMarks(marks, callback) {
+            const total = marks[0] + marks[1] + marks[2];
+            callback(total);
+
+            // Named callback function
+            function displayTotal(totalMarks) {
+                console.log("Total Marks: " + totalMarks);
+            }
+            // Example 1: Using named callback
+            let studentMarks = [85, 90, 88];
+
+            calculateMarks(studentMarks, displayTotal);
+
+            /// Example 2: Using anonymous callback
+
+            calculateMarks([85, 90, 88], function(total) {
+                console.log("total marks" + total);
+            });
+            //get std name
+            function getStudentName(callback) {
+                let name = "maitree";
+                callback(name);
+
+            }
+            getStudentName(function(name) {
+                console.log("student name:" + name);
+            });
+        }
+    </script>
+
+</body>
+
+</html>

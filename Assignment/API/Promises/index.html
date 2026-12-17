@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const studentName = "Maitree";
+        const myPromise = new Promise(function(resolve, reject) {
+            if (studentName) {
+                resolve(" student information is ready ");
+            } else {
+                reject("student information is unavailable ");
+            }
+        })
+        console.log("Student Name:" + studentName);
+        console.log("Promise Object Type:", typeof myPromise);
+
+        ///Course Result Preparation System
+        let courseName = "BTECH";
+        let resultPromise = new Promise(function(resolve, reject) {
+                let resultMessage = "Course result is ready";
+                if (resultMessage) {
+                    resolve(resultMessage)
+                } else {
+                    reject("Course result is unavailable");
+                }
+
+            })
+            // Display ordinary string
+        console.log("course name: " + courseName);
+        // Display Promise object
+        console.log("Result Promise:" + resultPromise);
+
+        // Compare data types
+        console.log("Type of courseName: " + typeof courseName);
+        console.log("Type of resultPromise: " + typeof resultPromise);
+    </script>
+</body>
+
+</html>
