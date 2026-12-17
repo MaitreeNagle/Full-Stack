@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asynchronous Error Handling</title>
+</head>
+
+<body>
+
+    <script>
+        function getStudentData() {
+            return new Promise((resolve, reject) => {
+                // resolve("the operation is successful.");
+                reject(" student information is unavailable.");
+            });
+        };
+        async function displayStudentData() {
+
+            try {
+                const data = await getStudentData();
+                console.log(data);
+            } catch (error) {
+
+                console.log("error: " + error);
+            }
+
+        };
+        console.log(displayStudentData());
+
+
+        //expample2
+
+        function loadCourseInformation(isSucces) {
+            return new promise((resolve, reject) => {
+                if (isSucces) {
+                    resolve(" course information is successfully available.");
+                } else {
+                    reject(" course information cannot be loaded");
+                }
+
+
+            });
+        };
+        async function displayCourseInformation(isSucces) {
+            try {
+                const info = await loadCourseInformation();
+                console.log(data);
+
+            } catch (error) {
+                console.log("Error : " + error);
+
+            } finally {
+                console.log("Course loading operation finished.");
+
+
+            }
+        };
+        console.log("Test 1: Successful Loading");
+        displayCourseInformation(true);
+        // Test 2: Rejected Promise
+        setTimeout(() => {
+            console.log("\nTest 2: Failed Loading");
+            displayCourseInformation(false);
+        }, 1000);
+    </script>
+
+</body>
+
+</html>

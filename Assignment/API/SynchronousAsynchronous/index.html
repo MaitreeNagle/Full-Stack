@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synchronous vs Asynchronous</title>
+</head>
+
+<body>
+    <script>
+        const HTML = 55;
+        const CSS = 78;
+        const JavaScript = 99;
+
+
+        function calculateTotal(HTML, CSS, JavaScript) {
+            return HTML + CSS + JavaScript;
+
+        }
+        console.log("starting marks calculating");
+
+        let total = calculateTotal(HTML, CSS, JavaScript);
+
+        console.log("total marks " + total);
+        //RICR Course Activity Timeline
+
+        console.log("Course activity started");
+
+        setTimeout(function() {
+
+            console.log(" Loading course information ");
+        }, 2000);
+
+        console.log("Student can continue browsing");
+
+        setTimeout(function() {
+            console.log("Course information ready");
+
+        }, 5000);
+
+        console.log("Student logged in");
+        console.log("Course selected");
+    </script>
+
+</body>
+
+</html>
