@@ -7,6 +7,13 @@ import StudentDetails from "./components/StudentDetails.jsx";
 import CourseCard from "./components/CourseCard.jsx";
 
 
+
+import Header from "./StudentDashbord/Header.jsx";
+import StudentProfile from "./StudentDashbord/studentProfile.jsx";
+import CourseInfo from "./StudentDashbord/CourseInfo.jsx";
+
+
+
 function App() {
   return (
     <>
@@ -23,8 +30,17 @@ function App() {
       <StudentDetails/>
       <CourseCard/>
 
+
+     
+     
+      
+        <Header/>
+           <StudentProfile/>
+            <CourseInfo/>
+
     </>
   );
 }
 
 export default App;
+

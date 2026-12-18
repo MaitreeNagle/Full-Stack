@@ -5,6 +5,7 @@ function Training()
             <h1>RICR Training Program</h1>
             <p>Training: Web Development</p>
             <p>Mode: Classroom Training</p>
+            <hr />
         </div>
     );
 }
